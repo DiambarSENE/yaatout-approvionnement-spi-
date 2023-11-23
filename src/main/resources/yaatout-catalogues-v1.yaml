@@ -1,0 +1,3200 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Catalogue-API
+  description: Cette API offre des fonctionnalités pour gérer différentes entités, telles que le catalogue,
+    les produits, les catégories de produits, les ingrédients, les catégories d'ingrédients,
+    les biens, les services et les dépenses. Pour chacune de ces entités,
+    il est possible d'effectuer des opérations telles que l'ajout, la modification,
+    la suppression, la liste et la récupération.
+servers:
+  - url: http://localhost:8081/org/jcaisse/v1/catalogue-spi
+security:
+  - BasicAuth: []
+tags:
+  - name: catalogue_entreprise
+    description: Les opérations de l'entité Catalogue
+  - name: ingredient_entreprise
+    description: Les opérations de l'entité Ingrédient
+  - name: categorieIngredient_entreprise
+    description: Les opérations de l'entité catégorie des ingrédients
+  - name: produit_entreprise
+    description: Les opérations de l'entité Produit
+  - name: categorieProduit_entreprise
+    description: Les opérations de l'entité catégorie des produits
+  - name: bien_entreprise
+    description: Les opérations de l'entité Bien
+  - name: service_entreprise
+    description: Les opérations de l'entité Service
+  - name: depense_entreprise
+    description: Les opérations de l'entité Dépense
+paths:
+  /catalogues:
+    get:
+      tags:
+        - catalogue_entreprise
+      summary: Afficher tous les catalogues
+      description: Afficher un tableau d'objets JSON contenant les catalogues des entreprises dans JCaisse
+      operationId: getAllCatalogues
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON contenant les catalogues des entreprises
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_catalogue"
+                example:
+                  - id: 1
+                    entreprise:
+                      id: 1
+                      nom: sene & frère
+                      adresse: marché saint maurre derriere coriche bank
+                      pays: séné2gal
+                      categorie: grossiste
+                      type: alimentaire
+                    ingredients:
+                      - id: 1
+                        name: oignon blanc
+                        reference: ref123
+                        libel: oignon blanc
+                        description: la description de l'oignon
+                        categorie:
+                          id: 1
+                          nom: oignon
+                          images: oignon
+                          dateCreation: 2023-06-22
+                          userCreate: 1
+                          isActivated: true
+                          archiver: true
+                        codeBarre: 023456665444
+                        uniteStock: 1
+                        nbreArticleUniteStock: 50
+                        prixUniteStock: 500
+                        uniteDetail: 500
+                        prixUniteDetail: 500
+                        prixDeRevient: 350
+                        images: boisson
+                        dateCreation: 2023-06-22
+                        userCreate: 1
+                        isActivated: true
+                        archiver: true
+                    products:
+                      - id: 1
+                        name: 3x energie
+                        reference: ref123
+                        libel: 3x energie
+                        description: la description du boisson 3x energie
+                        categorie:
+                          id: 1
+                          nom: boisson
+                          images: boisson
+                          dateCreation: 2023-06-22
+                          userCreate: 1
+                          isActivated: true
+                          archiver: true
+                        codeBarre: 023456665444
+                        uniteStock: 1
+                        nbreArticleUniteStock: 50
+                        prixUniteStock: 500
+                        uniteDetail: 500
+                        prixUniteDetail: 500
+                        prixDeRevient: 350
+                        images: boisson
+                        dateCreation: 2023-06-22
+                        userCreate: 1
+                        isActivated: true
+                        archiver: true
+                    biens:
+                      - id: 1
+                        reference: ref123321
+                        description: la description du bien que l'entreprise vend
+                        codeBarre: 959747437409885
+                        prixDeRevient: 120000
+                        prixUnitaire: 200000
+                        images: memble de bureau
+                        dateCreation: 2023-06-21
+                        userCreate: 1
+                        isActivated: true
+                        archiver: false
+                    services:
+                      - id: 1
+                        reference: ref1234
+                        description: la description du service que l'entreprise voudra mettre en place
+                        codeBarre: 1234567898
+                        prixDeRevient: 12000
+                        prixUnitaire: 20000
+                        dateCreation: 2023-06-21
+                        userCreate: 1
+                        isActivated: true
+                        archiver: true
+                    depenses:
+                      - id: 1
+                        reference: ref1234
+                        description: la description de la dépense effectuéé
+                        codeBarre: 12405676908868
+                        montant: 120000
+                        dateCreation: 2023-06-21
+                        userCreate: 1
+                        isActived: true
+                        archiver: true
+                    dateCreation: 2023-06-22
+                    userCreate: 0
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /catalogue:
+    post:
+      tags:
+        - catalogue_entreprise
+      summary: Créer un catalogue
+      description: Ajoutez un produit à la table 'nameEntreprise_catalogues' de la base de données
+      operationId: createCatalogue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_catalogue"
+            example: {
+                id: 2,
+                entreprise: {
+                    id: 1,
+                    nom: "lamp fall",
+                    adresse: "marché saint maurre",
+                    pays: "sénégal",
+                    categorie: "detaillant",
+                    type: "alimentaire"
+                },
+                ingredients: [
+                  {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 50,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                 }
+                ],
+                products: [
+                  {
+                    id: 3,
+                    name: "punch 1l",
+                    reference: "ref123",
+                    libel: "punch 1l",
+                    description: "la description du boisson punch 1l",
+                    categorie: {
+                      id: 1,
+                      nom: "boisson",
+                      images: "boisson",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                }],
+                biens: [
+                  {
+                    id: 3,
+                    reference: "ref123321",
+                    description: "la description du bien que l'entreprise vend",
+                    codeBarre: 95974743740988,
+                    prixDeRevient: 200000,
+                    prixUnitaire: 250000,
+                    images: "memble de bureau",
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: false
+                  }
+                ],
+                services: [
+                  {
+                    id: 3,
+                    reference: "ref123443",
+                    description: "la description du service que l'entreprise voudra mettre en place",
+                    codeBarre: 123456789834,
+                    prixDeRevient: 30000,
+                    prixUnitaire: 50000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                }
+                ],
+                depenses: [
+                  {
+                    id: 3,
+                    reference: "ref678",
+                    description: "la description de la dépense effectuéé",
+                    codeBarre: 12405676908868,
+                    montant: 120000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActived: true,
+                    archiver: true
+                }
+                ],
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Objet catalogue créé
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du catalogue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catalogue créé avec succès.
+        "409":
+          description: L'image_url du catalogue est déjà utilisée et viole donc la contrainte d'unicité
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "la création du catalogue a échoué car l'URL de l'image est déjà utilisée."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - catalogue_entreprise
+      summary: Mettre à jour les détails d'un catalogue spécifique
+      description: Met à jour les détails d'un catalogue
+      operationId: updateCatalogue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_catalogue"
+            example: {
+              id: 2,
+              entreprise: {
+                id: 1,
+                nom: "lamp fall",
+                adresse: "marché saint maurre",
+                pays: "sénégal",
+                categorie: "detaillant",
+                type: "alimentaire"
+              },
+              ingredients: [
+                {
+                  id: 3,
+                  name: "citron vert",
+                  reference: "ref123",
+                  libel: "citron vert",
+                  description: "la description du citron vert",
+                  categorie: {
+                    id: 1,
+                    nom: "citron",
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  },
+                  codeBarre: 023456665444,
+                  uniteStock: 1,
+                  nbreArticleUniteStock: 50,
+                  prixUniteStock: 500,
+                  uniteDetail: 500,
+                  prixUniteDetail: 500,
+                  prixDeRevient: 350,
+                  images: "citron",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+                }
+              ],
+              products: [
+                {
+                  id: 3,
+                  name: "punch 1l",
+                  reference: "ref123",
+                  libel: "punch 1l",
+                  description: "la description du boisson punch 1l",
+                  categorie: {
+                    id: 1,
+                    nom: "boisson",
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  },
+                  codeBarre: 023456665444,
+                  uniteStock: 1,
+                  nbreArticleUniteStock: 30,
+                  prixUniteStock: 500,
+                  uniteDetail: 500,
+                  prixUniteDetail: 500,
+                  prixDeRevient: 350,
+                  images: "boisson",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+                } ],
+              biens: [
+                {
+                  id: 3,
+                  reference: "ref123321",
+                  description: "la description du bien que l'entreprise vend",
+                  codeBarre: 95974743740988,
+                  prixDeRevient: 200000,
+                  prixUnitaire: 250000,
+                  images: "memble de bureau",
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: false
+                }
+              ],
+              services: [
+                {
+                  id: 3,
+                  reference: "ref123443",
+                  description: "la description du service que l'entreprise voudra mettre en place",
+                  codeBarre: 123456789834,
+                  prixDeRevient: 30000,
+                  prixUnitaire: 50000,
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+                }
+              ],
+              depenses: [
+                {
+                  id: 3,
+                  reference: "ref678",
+                  description: "la description de la dépense effectuéé",
+                  codeBarre: 12405676908868,
+                  montant: 120000,
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActived: true,
+                  archiver: true
+                }
+              ],
+              dateCreation: "2023-06-22",
+              userCreate: 1,
+              isActivated: true,
+              archiver: true
+            }
+        description: Objet entreprise mis à jour
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du catalogue ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catalogue mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /catalogue/{idCatalogue}:
+    get:
+      tags:
+        - catalogue_entreprise
+      summary: Afficher les informations relatives à un catalogue particulier
+      description: Afficher un objet JSON qui décrit le catalogue spécifié par son id 'catalogueId'
+      operationId: getCatalogueById
+      parameters:
+        - name: idCatalogue
+          in: path
+          description: L'identifiant du catalogue doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit le catalogue spécifié par son id 'catalogueId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_catalogue"
+              example: {
+                id: 1,
+                entreprise: {
+                  id: 1,
+                  nom: "lamp fall",
+                  adresse: "marché saint maurre",
+                  pays: "sénégal",
+                  categorie: "detaillant",
+                  type: "alimentaire"
+                },
+                ingredients: [
+                  {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 50,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  }
+                ],
+                products: [
+                  {
+                    id: 3,
+                    name: "punch 1l",
+                    reference: "ref123",
+                    libel: "punch 1l",
+                    description: "la description du boisson punch 1l",
+                    categorie: {
+                      id: 1,
+                      nom: "boisson",
+                      images: "boisson",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  } ],
+                biens: [
+                  {
+                    id: 3,
+                    reference: "ref123321",
+                    description: "la description du bien que l'entreprise vend",
+                    codeBarre: 95974743740988,
+                    prixDeRevient: 200000,
+                    prixUnitaire: 250000,
+                    images: "memble de bureau",
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: false
+                  }
+                ],
+                services: [
+                  {
+                    id: 3,
+                    reference: "ref123443",
+                    description: "la description du service que l'entreprise voudra mettre en place",
+                    codeBarre: 123456789834,
+                    prixDeRevient: 30000,
+                    prixUnitaire: 50000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  }
+                ],
+                depenses: [
+                  {
+                    id: 3,
+                    reference: "ref678",
+                    description: "la description de la dépense effectuéé",
+                    codeBarre: 12405676908868,
+                    montant: 120000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActived: true,
+                    archiver: true
+                  }
+                ],
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+              }
+        "404":
+          description: Aucun catalogue avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun catalogue avec l'identifiant spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - catalogue_entreprise
+      summary: Supprimer un catalogue spécifique
+      description: Supprimez les détails d'un catalogue dont l'identifiant est 'catalogueId' de la table 'nameEntreprise_catalogues'
+      operationId: deleteCatalogueById
+      parameters:
+        - name: idCatalogue
+          in: path
+          description: L'identifiant du catalogue qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de la suppression des détails du catalogue de la table "nameEntreprise_catalogues".
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "catalogue avec l'identifiant {catalogueId} supprimé avec succès"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /catalogue/{nomEntreprise}:
+    get:
+      tags:
+        - catalogue_entreprise
+      summary: Afficher les informations d'un catalogue d'une entreprise donnée
+      description: Afficher un objet JSON qui décrit le catalogue spécifié a une entreprise spécifié par son nom 'entrepriseNom'
+      operationId: getCatalogueByEntrepriseName
+      parameters:
+        - name: nomEntreprise
+          in: path
+          description: Le nom de l'entreprise doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: lamp fall
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit le catalogue spécifié par le nom d'une entreprise
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_catalogue"
+              example: {
+                id: 1,
+                entreprise: {
+                  id: 1,
+                  nom: "lamp fall",
+                  adresse: "marché saint maurre",
+                  pays: "sénégal",
+                  categorie: "detaillant",
+                  type: "alimentaire"
+                },
+                ingredients: [
+                  {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 50,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  }
+                ],
+                products: [
+                  {
+                    id: 3,
+                    name: "punch 1l",
+                    reference: "ref123",
+                    libel: "punch 1l",
+                    description: "la description du boisson punch 1l",
+                    categorie: {
+                      id: 1,
+                      nom: "boisson",
+                      images: "boisson",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  } ],
+                biens: [
+                  {
+                    id: 3,
+                    reference: "ref123321",
+                    description: "la description du bien que l'entreprise vend",
+                    codeBarre: 95974743740988,
+                    prixDeRevient: 200000,
+                    prixUnitaire: 250000,
+                    images: "memble de bureau",
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: false
+                  }
+                ],
+                services: [
+                  {
+                    id: 3,
+                    reference: "ref123443",
+                    description: "la description du service que l'entreprise voudra mettre en place",
+                    codeBarre: 123456789834,
+                    prixDeRevient: 30000,
+                    prixUnitaire: 50000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  }
+                ],
+                depenses: [
+                  {
+                    id: 3,
+                    reference: "ref678",
+                    description: "la description de la dépense effectuéé",
+                    codeBarre: 12405676908868,
+                    montant: 120000,
+                    dateCreation: "2023-06-21",
+                    userCreate: 1,
+                    isActived: true,
+                    archiver: true
+                  }
+                ],
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+              }
+        "404":
+          description: Aucun catalogue avec le nom entreprise spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun catalogue avec le nom entreprise spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /ingredients:
+    get:
+      tags:
+        - ingredient_entreprise
+      summary: Afficher tous les ingrédients
+      description: Afficher un tableau d'objets JSON contenant les ingrédients d'une entreprise
+      operationId: getAllIngredients
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON des ingrédients d'une entreprise
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_ingredient"
+                example:
+                  - id: 1
+                    name: oignon blanc
+                    reference: ref123
+                    libel: oignon blanc
+                    description: la description de l'oignon
+                    categorie:
+                      id: 1
+                      nom: oignon
+                      images: oignon
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    name: oignon rouge
+                    reference: ref123
+                    libel: oignon rouge
+                    description: la description de l'oignon
+                    categorie:
+                      id: 1
+                      nom: oignon
+                      images: oignon
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /ingredient:
+    post:
+      tags:
+        - ingredient_entreprise
+      summary: Créer un ingrédient
+      description: Ajoutez un ingredient à la table 'nameEntreprise_ingredients' de la base de données
+      operationId: createIngredient
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_ingredient"
+            example: {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+            }
+        description: Objet ingrédient créé
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création d'ingrédient
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Ingredient créé avec succès.
+        "409":
+          description: Le nom d'ingrédient est déjà utilisé et ne respecte donc pas la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La création d'ingrédient n'a pas abouti car le nom est déjà utilisé."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - ingredient_entreprise
+      summary: Mettre à jour les détails d'un ingrédient spécifique
+      description: Met à jour les détails d'un ingrédient
+      operationId: updateIngredient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_ingredient"
+            example: {
+                  id: 3,
+                  name: "citron vert",
+                  reference: "ref123",
+                  libel: "citron vert",
+                  description: "la description du citron vert",
+                  categorie: {
+                    id: 1,
+                    nom: "citron",
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  },
+                  codeBarre: 023456665444,
+                  uniteStock: 1,
+                  nbreArticleUniteStock: 50,
+                  prixUniteStock: 500,
+                  uniteDetail: 500,
+                  prixUniteDetail: 500,
+                  prixDeRevient: 350,
+                  images: "citron",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+            }
+        description: Objet ingrédient mis à jour
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails de l'ingrédient ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: ingrédient mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /ingredient/{nomIngredient}:
+    get:
+      tags:
+        - ingredient_entreprise
+      summary: Afficher les informations d'un ingrédient par son nom
+      description: Afficher un objet JSON qui décrit l'ingrédient spécifié par son nom 'nomIngredient'
+      operationId: getIngredientByName
+      parameters:
+        - name: nomIngredient
+          in: path
+          description: Le nom de l'ingrédient doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: citron vert
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit l'ingrédient spécifié par son nom 'nomIngredient'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_ingredient"
+              example: {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+              }
+        "404":
+          description: Aucun ingrédient avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun ingrédient avec l'identifiant spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /ingredient/{ingredientId}:
+    get:
+      tags:
+        - ingredient_entreprise
+      summary: Afficher les informations d'un ingrédient par son identifiant
+      description: Afficher un objet JSON qui décrit l'ingrédient spécifié par 'ingredientId'
+      operationId: getIngredientById
+      parameters:
+        - name: ingredientId
+          in: path
+          description: L'identifiant de l'ingrédient doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 3
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit l'ingrédient spécifié par 'ingredientId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_ingredient"
+              example: {
+                    id: 3,
+                    name: "citron vert",
+                    reference: "ref123",
+                    libel: "citron vert",
+                    description: "la description du citron vert",
+                    categorie: {
+                      id: 1,
+                      nom: "citron",
+                      images: "citron",
+                      dateCreation: "2023-06-22",
+                      userCreate: 1,
+                      isActivated: true,
+                      archiver: true
+                    },
+                    codeBarre: 023456665444,
+                    uniteStock: 1,
+                    nbreArticleUniteStock: 30,
+                    prixUniteStock: 500,
+                    uniteDetail: 500,
+                    prixUniteDetail: 500,
+                    prixDeRevient: 350,
+                    images: "citron",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+              }
+        "404":
+          description: Aucun ingrédient avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun ingrédient avec l'identifiant spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - ingredient_entreprise
+      summary: Supprimer un ingrédient spécifique
+      description: Supprimez les détails d'un ingrédient dont l'identifiant est 'ingredientId' de la table 'NameEntreprise_ingredient'
+      operationId: deleteIngredientById
+      parameters:
+        - name: ingredientId
+          in: path
+          description: L'identifiant d'ingredient qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Confirmation de la suppression des détails de l'ingrédient de la table "NameEntreprise_ingredient".
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "l'ingredient avec l'identifiant {ingredientId} supprimé avec succès"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /ingredient/{nomCategorie}:
+    get:
+      tags:
+        - ingredient_entreprise
+      summary: Afficher les ingrédients d'une catégorie donnée
+      description: Affiche un tableau d'objets JSON des ingrédient d'une catégorie donnée
+      operationId: getAllIngredientByCategory
+      parameters:
+        - name: nomCategorie
+          in: path
+          description: Le nom du catégorie doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: oignon
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON contenant les ingrédients d'une catégorie donnée
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_ingredient"
+                example:
+                  - id: 1
+                    name: oignon blanc
+                    reference: ref123
+                    libel: oignon blanc
+                    description: la description de l'oignon
+                    categorie:
+                      id: 1
+                      nom: oignon
+                      images: oignon
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    name: oignon rouge
+                    reference: ref123
+                    libel: oignon rouge
+                    description: la description de l'oignon
+                    categorie:
+                      id: 1
+                      nom: oignon
+                      images: oignon
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorieIngredients:
+    get:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Renvoie une liste de catégories
+      description: Renvoie une liste de catégories
+      operationId: getAllCategoryIngredients
+      responses:
+        "200":
+          description: Une liste de catégories a été renvoyée avec succès
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+                example:
+                  - id: 1
+                    nom: poivre
+                    images: poivre
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    nom: pouvre poudre
+                    images: pouvre poudre
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorieIngredient:
+    post:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Ajouter une nouvelle catégorie
+      operationId: createCategoryIngredient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+            example: {
+                id: 3,
+                nom: "Farine",
+                images: "Farine",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Objet catégorie ingrédient créé
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la création du catégorie
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catégorie crée avec succes
+        "409":
+          description: Le nom de la catégorie est déjà utilisé et ne respecte donc pas la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La création du catégorie n'a pas abouti car le nom est déjà utilisé."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Mettre à jour une catégorie existante
+      operationId: updateCategoryIngredient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+            example: {
+                id: 3,
+                nom: "Farine",
+                images: "Farine",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Objet catégorie ingrédient mis à jour
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la modification du catégorie
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catégorie modifiée avec succes
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorieIngredient/{categorieId}:
+    get:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Afficher une catégorie par son id
+      description: Afficher une seule catégorie dont l'identifiant est spécifié
+      operationId: getCategoryIngredientById
+      parameters:
+        - name: categorieId
+          in: path
+          description: L'identifiant de la catégorie doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+              example: {
+                  id: 2,
+                  nom: "poivre poudre",
+                  images: "poivre poudre",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: L'ID de la catégorie spécifié n'a pas été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie n'existe pas dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Supprimer une catégorie
+      description: Supprimez la catégorie dont l'identifiant est spécifié
+      operationId: deleteCategoryIngredientById
+      parameters:
+        - name: categorieId
+          in: path
+          description: identifiant de la catégorie à supprimer
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        '200':
+          description: Confirmation sous forme de chaîne que les données relatives de la catégorie dont l'identifiant est "pcategorieId" ont été supprimées de la table "NameEntreprise_ingredient_category".
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie avec l'identifiant {categorieId} a été supprimé avec succès."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorieIngredient/{nomCategorie}:
+    get:
+      tags:
+        - categorieIngredient_entreprise
+      summary: Afficher une catégorie par son nom
+      description: Afficher une seule catégorie dont l'identifiant est spécifié
+      operationId: getCategoryIngredientByName
+      parameters:
+        - name: nomCategorie
+          in: path
+          description: Le nom de la catégorie doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: poivre poudre
+      responses:
+        "200":
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+              example: {
+                  id: 2,
+                  nom: "poivre poudre",
+                  images: "poivre poudre",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: La catégorie spécifié n'a pas été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie n'existe pas dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /produits:
+    get:
+      tags:
+        - produit_entreprise
+      summary: Afficher tous les produits
+      description: Afficher un tableau d'objets JSON qui décrit les produits d'une entreprise
+      operationId: getAllProducts
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les produits d'une entreprise
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_product"
+                example:
+                  - id: 1
+                    name: 3x energie
+                    reference: ref123
+                    libel: 3x energie
+                    description: la description du boisson 3x energie
+                    categorie:
+                      id: 1
+                      nom: boisson
+                      images: boisson
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    name: punch 1l
+                    reference: ref123
+                    libel: punch 1l
+                    description: la description du boisson punch 1l
+                    categorie:
+                      id: 1
+                      nom: boisson
+                      images: boisson
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 29
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /produit:
+    post:
+      tags:
+        - produit_entreprise
+      summary: Ajouter un nouveau produit
+      description: Ajouter un produit à la table 'nameEntreprise_produits' de la base de données
+      operationId: createProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_product"
+            example: {
+                id: 3,
+                name: "punch 1l",
+                reference: "ref123",
+                libel: "punch 1l",
+                description: "la description du boisson punch 1l",
+                categorie: {
+                  id: 1,
+                  nom: "boisson",
+                  images: "boisson",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+                },
+                codeBarre: 023456665444,
+                uniteStock: 1,
+                nbreArticleUniteStock: 30,
+                prixUniteStock: 500,
+                uniteDetail: 500,
+                prixUniteDetail: 500,
+                prixDeRevient: 350,
+                images: "boisson",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Objet produit créé
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du produit
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Produit créé avec succès.
+        "409":
+          description: L'URL de l'image du produit est déjà utilisée et viole donc la contrainte d'unicité
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "la création du produit a échouer car l'URL de l'image est déjà utilisée."
+
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - produit_entreprise
+      summary: Mettre à jour les détails d'un produit spécifique
+      description: Met à jour les détails pour un produit donné dont l'identifiant est 'produitId'
+      operationId: updateProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_product"
+            example: {
+                id: 3,
+                name: "punch 1l",
+                reference: "ref123",
+                libel: "punch 1l",
+                description: "la description du boisson punch 1l",
+                categorie: {
+                  id: 1,
+                  nom: "boisson",
+                  images: "boisson",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+                },
+                codeBarre: 023456665444,
+                uniteStock: 1,
+                nbreArticleUniteStock: 30,
+                prixUniteStock: 500,
+                uniteDetail: 500,
+                prixUniteDetail: 500,
+                prixDeRevient: 350,
+                images: "boisson",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Mise à jour réussie de l'objet produit
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du produit ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Produit avec l'identifiant spécifié mis à jour avec succès"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /produit/{idProduit}:
+    get:
+      tags:
+        - produit_entreprise
+      summary: Afficher les informations relatives à un produit particulier
+      description: Afficher un objet JSON qui décrit le produit spécifié par l'identifiant 'produitId'
+      operationId: getProductById
+      parameters:
+        - name: idProduit
+          in: path
+          description: L'identifiant du produit doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 3
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit le produit spécifié par par l'identifiant 'produitId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_product"
+              example: {
+                  id: 3,
+                  name: "punch 1l",
+                  reference: "ref123",
+                  libel: "punch 1l",
+                  description: "la description du boisson punch 1l",
+                  categorie: {
+                    id: 1,
+                    nom: "boisson",
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  },
+                  codeBarre: 023456665444,
+                  uniteStock: 1,
+                  nbreArticleUniteStock: 30,
+                  prixUniteStock: 500,
+                  uniteDetail: 500,
+                  prixUniteDetail: 500,
+                  prixDeRevient: 350,
+                  images: "boisson",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: Aucun produit avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun produit avec l'identifiant spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - produit_entreprise
+      summary: Supprimer un produit spécifique
+      description: Supprimez les détails d'un produit relatifs dont l'identifiant est 'productId' de la table 'NameEntreprise_product'
+      operationId: deleteProductById
+      parameters:
+        - name: idProduit
+          in: path
+          description: L'identifiant du produit qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du produit ont été supprimé de la table 'NameEntreprise_product'
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Le produit avec l'identifiant spécifié a été supprimé avec succès"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /produit/{nomCategorie}:
+    get:
+      tags:
+        - produit_entreprise
+      summary: Afficher les produits d'une categorie donnée
+      description: Affiche un tableau d'objets JSON des produits d'une categorie donnée
+      operationId: getAllProductByNameCategory
+      parameters:
+        - name: nomCategorie
+          in: path
+          description: Le nom de la catégorie doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: boisson
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON contenant les produits d'une categorie donnée
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_product"
+                example:
+                  - id: 1
+                    name: 3x energie
+                    reference: ref123
+                    libel: 3x energie
+                    description: la description du boisson 3x energie
+                    categorie:
+                      id: 1
+                      nom: boisson
+                      images: boisson
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 50
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    name: punch 1l
+                    reference: ref123
+                    libel: punch 1l
+                    description: la description du boisson punch 1l
+                    categorie:
+                      id: 1
+                      nom: boisson
+                      images: boisson
+                      dateCreation: 2023-06-22
+                      userCreate: 1
+                      isActivated: true
+                      archiver: true
+                    codeBarre: 023456665444
+                    uniteStock: 1
+                    nbreArticleUniteStock: 29
+                    prixUniteStock: 500
+                    uniteDetail: 500
+                    prixUniteDetail: 500
+                    prixDeRevient: 350
+                    images: boisson
+                    dateCreation: 2023-06-22
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /produit/{nomProduit}:
+    get:
+      tags:
+        - produit_entreprise
+      summary: Afficher les informations relatives à un produit particulier
+      description: Afficher un objet JSON qui décrit le produit spécifié par son nom 'nomProduit'
+      operationId: getProductByName
+      parameters:
+        - name: nomProduit
+          in: path
+          description: Le nom du produit doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: punch 1l
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit le produit spécifié par son nom 'nomProduit'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_product"
+              example: {
+                  id: 3,
+                  name: "punch 1l",
+                  reference: "ref123",
+                  libel: "punch 1l",
+                  description: "la description du boisson punch 1l",
+                  categorie: {
+                    id: 1,
+                    nom: "boisson",
+                    images: "boisson",
+                    dateCreation: "2023-06-22",
+                    userCreate: 1,
+                    isActivated: true,
+                    archiver: true
+                  },
+                  codeBarre: 023456665444,
+                  uniteStock: 1,
+                  nbreArticleUniteStock: 30,
+                  prixUniteStock: 500,
+                  uniteDetail: 500,
+                  prixUniteDetail: 500,
+                  prixDeRevient: 350,
+                  images: "boisson",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: Aucun produit avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "Aucun produit avec l'identifiant spécifié n'a été trouvé dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categories:
+    get:
+      tags:
+        - categorieProduit_entreprise
+      summary: Renvoie une liste de catégories
+      description: Renvoie une liste de catégories
+      operationId: getAllCategoryProduct
+      responses:
+        "200":
+          description: Une liste de catégories a été renvoyée avec succès
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_product_category"
+              example:
+                - id: 1
+                  nom: boisson
+                  images: boisson 3x
+                  dateCreation: 2023-06-22
+                  userCreate: 1
+                  isActivated: true
+                  archiver: true
+                - id: 2
+                  nom: lait
+                  images: lait poudre
+                  dateCreation: 2023-06-22
+                  userCreate: 1
+                  isActivated: true
+                  archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorie:
+    post:
+      tags:
+        - categorieProduit_entreprise
+      summary: Ajouter une nouvelle catégorie
+      operationId: createCategoryProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_product_category"
+            example: {
+                id: 3,
+                nom: "lait",
+                images: "lait poudre",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: l'Objet catégorie créé
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la création du paramètre
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catégorie crée avec succes
+        "409":
+          description: Le nom de la catégorie est déjà utilisé et ne respecte donc pas la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La création de la catégorie n'a pas abouti car le nom est déjà utilisé."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - categorieProduit_entreprise
+      summary: Mettre à jour une catégorie existante
+      operationId: updateCategoryProduct
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_product_category"
+            example: {
+                id: 3,
+                nom: "lait",
+                images: "lait poudre",
+                dateCreation: "2023-06-22",
+                userCreate: 1,
+                isActivated: true,
+                archiver: true
+            }
+        description: Objet catégorie mis à jour
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la modification du catégorie
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: catégorie modifiée avec succes
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorie/{nomCategorie}:
+    get:
+      tags:
+        - categorieProduit_entreprise
+      summary: Afficher une catégorie par son nom
+      description: Affichez une seule catégorie dont l'identifiant est spécifié
+      operationId: getCategoryProductByName
+      parameters:
+        - name: nomCategorie
+          in: path
+          description: Le nom de la catégorie doit être spécifié
+          required: true
+          schema:
+            type: string
+            example: schips
+      responses:
+        "200":
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_product_category"
+              example: {
+                  id: 3,
+                  nom: "schips",
+                  images: "schips",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: Le nom de la catégorie spécifié n'a pas été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie n'existe pas dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /categorie/{idCategorie}:
+    get:
+      tags:
+        - categorieProduit_entreprise
+      summary: Afficher une catégorie par son identifiant
+      description: Afficher la l'objet catégorie dont l'identifiant est spécifié
+      operationId: getCategoryProductById
+      parameters:
+        - name: idCategorie
+          in: path
+          description: L'identifiant de la catégorie doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 3
+      responses:
+        "200":
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_product_category"
+              example: {
+                  id: 3,
+                  nom: "schips",
+                  images: "schips",
+                  dateCreation: "2023-06-22",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: La catégorie avec l'ID spécifié n'a pas été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie n'existe pas dans la base de données."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - categorieProduit_entreprise
+      summary: Supprime une catégorie
+      description: Supprimez la catégorie dont l'identifiant est spécifié
+      operationId: deleteCategoryProductById
+      parameters:
+        - name: idCategorie
+          in: path
+          description: identifiant de la catégorie à supprimer
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        '200':
+          description: Confirmation sous forme de chaîne que les données relatives du catégorie dont l'identifiant est "categorieId" ont été supprimées de la table "NameEntreprise_product_category".
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: "La catégorie avec l'identifiant {categorieId} a été supprimé avec succès."
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /biens:
+    get:
+      tags:
+        - bien_entreprise
+      summary: Afficher tous les biens
+      description: Afficher un tableau d'objets JSON qui décrit les biens d'une boutique spécifique
+      operationId: getAllBiens
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les biens da la boutique
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_bien"
+                example:
+                  - id: 1
+                    reference: ref123321
+                    description: la description du bien que l'entreprise vend
+                    codeBarre: 959747437409885
+                    prixDeRevient: 120000
+                    prixUnitaire: 200000
+                    images: memble de bureau
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActivated: true
+                    archiver: false
+                  - id: 2
+                    reference: ref123321
+                    description: la description du bien que l'entreprise vend
+                    codeBarre: 95974743740988
+                    prixDeRevient: 200000
+                    prixUnitaire: 250000
+                    images: memble de bureau
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActivated: true
+                    archiver: false
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /bien:
+    post:
+      tags:
+        - bien_entreprise
+      summary: Ajouter un nouveau bien
+      description: Ajoutez un bien à la table 'NameEntreprise_bien' de la base de données
+      operationId: createBien
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_bien"
+            example: {
+                id: 3,
+                reference: "ref123321",
+                description: "la description du bien que l'entreprise vend",
+                codeBarre: 95974743740988,
+                prixDeRevient: 200000,
+                prixUnitaire: 250000,
+                images: "memble de bureau",
+                dateCreation: "2023-06-21",
+                userCreate: 1,
+                isActivated: true,
+                archiver: false
+            }
+        description: Création réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du bien
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: bien créé avec succès.
+        "409":
+          description: L'URL de l'image du 'bien' est déjà utilisée et viole donc la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La création du bien a échoué car l'URL de l'image est déjà utilisée.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - bien_entreprise
+      summary: Mettre à jour les détails d'un bien spécifique
+      description: Met à jour les détails d'un bien spécifique dont l'identifiant est spécifié
+      operationId: updateBien
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_bien"
+            example: {
+                id: 3,
+                reference: "ref123321",
+                description: "la description du bien que l'entreprise vend",
+                codeBarre: 95974743740988,
+                prixDeRevient: 200000,
+                prixUnitaire: 250000,
+                images: "memble de bureau",
+                dateCreation: "2023-06-21",
+                userCreate: 1,
+                isActivated: true,
+                archiver: false
+            }
+        description: Mise à jour réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bien ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: bien avec l'identifiant {bienId} mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /bien/{idBien}:
+    get:
+      tags:
+        - bien_entreprise
+      summary: Afficher les informations relatives à un bien particulier
+      description: Afficher un objet JSON qui décrit le bien spécifié son identifiant 'produitId'
+      operationId: getBienById
+      parameters:
+        - name: idBien
+          in: path
+          description: Identifiant du bien à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit le bien spécifié par son son id 'bienId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_bien"
+              example: {
+                  id: 2,
+                  reference: "ref123321",
+                  description: "la description du bien que l'entreprise vend",
+                  codeBarre: 95974743740988,
+                  prixDeRevient: 200000,
+                  prixUnitaire: 250000,
+                  images: "memble de bureau",
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: false
+              }
+        "404":
+          description: Aucun bien avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun bien avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - bien_entreprise
+      summary: Supprimer un bien spécifique
+      description: Supprimez les détails d'un bien relatifs dont l'identifiant est 'bienId' de la table 'biens'
+      operationId: deleteBienById
+      parameters:
+        - name: idBien
+          in: path
+          description: L'identifiant du bien qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bien ont été supprimé de la table 'NameEntreprise_bien'
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: bien avec l'identifiant {bienId} supprimé avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /services:
+    get:
+      tags:
+        - service_entreprise
+      summary: Afficher tous les services
+      description: Affichez un tableau d'objets JSON qui décrit les services de l'entreprise(boutique,magasin...)
+      operationId: getAllServices
+      responses:
+        "200":
+          description: Indiquez le retour réussi d'un tableau d'objets JSON qui décrit les services dans la base de données
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_service"
+                example:
+                  - id: 1
+                    reference: ref1234
+                    description: la description du service que l'entreprise voudra mettre en place
+                    codeBarre: 1234567898
+                    prixDeRevient: 12000
+                    prixUnitaire: 20000
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+                  - id: 2
+                    reference: ref1234
+                    description: la description du service que l'entreprise voudra mettre en place
+                    codeBarre: 1234567898
+                    prixDeRevient: 9000
+                    prixUnitaire: 19000
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActivated: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /service:
+    post:
+      tags:
+        - service_entreprise
+      summary: Ajouter un nouveau service
+      description: Ajoutez un service à la table 'NameEntreprise_service'
+      operationId: createService
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_service"
+            example: {
+                       id: 3,
+                       reference: "ref123443",
+                       description: "la description du service que l'entreprise voudra mettre en place",
+                       codeBarre: 123456789834,
+                       prixDeRevient: 30000,
+                       prixUnitaire: 50000,
+                       dateCreation: "2023-06-21",
+                       userCreate: 1,
+                       isActivated: true,
+                       archiver: true
+            }
+        description: Objet service créé
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne de caractere confirmant la création du service
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Service créé avec succès.
+        "409":
+          description: Le nom du service est déjà utilisé et viole donc la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: la création du service a échoué car le nom est déjà utilisée.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - service_entreprise
+      summary: Mettre à jour les détails d'un service spécifique
+      description: Met à jour les détails d'un service spécifiaue
+      operationId: updateService
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_service"
+            example: {
+                  id: 3,
+                  reference: "ref123443",
+                  description: "la description du service que l'entreprise voudra mettre en place",
+                  codeBarre: 123456789834,
+                  prixDeRevient: 30000,
+                  prixUnitaire: 50000,
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+            }
+        description: Objet service mis à jour
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne de caractere que les détails du service ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Service avec l'identifiant spécifié mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /service/{idService}:
+    get:
+      tags:
+        - service_entreprise
+      summary: Afficher les informations relatives à un service particulier
+      description: Affichez un objet JSON qui décrit le serivce spécifié par son identifiant 'serviceId'
+      operationId: getServiceById
+      parameters:
+        - name: idService
+          in: path
+          description: L'identifiant du service doit être spécifié.
+          required: true
+          schema:
+            type: integer
+            example: 3
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit le service spécifié par son identifiant 'serviceId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_service"
+              example: {
+                  id: 3,
+                  reference: "ref123443",
+                  description: "la description du service que l'entreprise voudra mettre en place",
+                  codeBarre: 123456789834,
+                  prixDeRevient: 30000,
+                  prixUnitaire: 50000,
+                  dateCreation: "2023-06-21",
+                  userCreate: 1,
+                  isActivated: true,
+                  archiver: true
+              }
+        "404":
+          description: Aucun service avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun service avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - service_entreprise
+      summary: Supprimer un service spécifique
+      description: Supprimez les détails d'un service relatifs dont l'identifiant est 'serviceId' de la table 'NameEntreprise_service'
+      operationId: deleteServiceById
+      parameters:
+        - name: idService
+          in: path
+          description: L'identifiant du service qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du service ont été supprimés de la table 'NameEntreprise_service'
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Service avec l'identifiant {serviceId} supprimé avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /depenses:
+    get:
+      tags:
+        - depense_entreprise
+      summary: Afficher toutes les depenses
+      description: Affichez un tableau d'objets JSON qui décrit l'ensemble des dépenses
+      operationId: getAllDepenses
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les dépenses
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NameEntreprise_depense"
+                example:
+                  - id: 1
+                    reference: ref1234
+                    description: la description de la dépense effectuéé
+                    codeBarre: 12405676908868
+                    montant: 120000
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActived: true
+                    archiver: true
+                  - id: 2
+                    reference: ref1232
+                    description: la description de la dépense effectuéé
+                    codeBarre: 12405676908868
+                    montant: 5000
+                    dateCreation: 2023-06-21
+                    userCreate: 1
+                    isActived: true
+                    archiver: true
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /depense:
+    post:
+      tags:
+        - depense_entreprise
+      summary: Ajouter une nouvelles dépense
+      description: Ajoute une nouvelles dépense à la table 'NameEntreprise_depense'
+      operationId: createDepense
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_depense"
+            example: {
+                       id: 3,
+                       reference: "ref678",
+                       description: "la description de la dépense effectuéé",
+                       codeBarre: 12405676908868,
+                       montant: 120000,
+                       dateCreation: "2023-06-21",
+                       userCreate: 1,
+                       isActived: true,
+                       archiver: true
+            }
+        description: Objet dépense créé
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne de caractere confirmant le succès de la création du dépense
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: depense créé avec succès.
+        "409":
+          description: Le nom du dépense est déjà utilisé et ne respecte donc pas la contrainte d'unicité.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La création du dépense n'a pas abouti car le nom est déjà utilisé.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - depense_entreprise
+      summary: Mettre à jour les détails d'une dépense spécifique
+      description: Met à jour les détails d'une dépense dont l'identifiant est 'depenseId'
+      operationId: updateDepense
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/NameEntreprise_depense"
+            example: {
+                id: 3,
+                reference: "ref678",
+                description: "la description de la dépense effectuéé",
+                codeBarre: 12405676908868,
+                montant: 120000,
+                dateCreation: "2023-06-21",
+                userCreate: 1,
+                isActived: true,
+                archiver: true
+            }
+        description: Mise à jour réussie de l'objet dépense
+        required: true
+      responses:
+        "200":
+          description: Confirmation en chaîne de caractere que les détails du dépense ont été mis à jour avec succès
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: la dépense avec l'identifiant {depenseId} mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /depense/{idDepense}:
+    get:
+      tags:
+        - depense_entreprise
+      summary: Afficher les informations relatives à une dépense particulier
+      description: Affiche un objet JSON qui décrit la dépense spécifié par son identifiant 'depenseId'
+      operationId: getDepenseById
+      parameters:
+        - name: idDepense
+          in: path
+          description: L'identifiant du dépense doit être spécifié.
+          required: true
+          schema:
+            type: integer
+            example: 3
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit la dépense spécifié par son identifiant 'depenseId'
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/NameEntreprise_depense"
+              example: {
+                id: 3,
+                reference: "ref678",
+                description: "la description de la dépense effectuéé",
+                codeBarre: 12405676908868,
+                montant: 120000,
+                dateCreation: "2023-06-21",
+                userCreate: 1,
+                isActived: true,
+                archiver: true
+              }
+        "404":
+          description: Aucune dépense avec l'identifiant spécifié n'a été trouvée dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucune dépense avec l'identifiant spécifié n'a été trouvée dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - depense_entreprise
+      summary: Supprimer une dépense spécifique
+      description: Supprime les détails d'une dépense relatifs dont l'identifiant est 'depenseId' de la table 'NameEntreprise_depense'
+      operationId: deletedDepenseById
+      parameters:
+        - name: idDepense
+          in: path
+          description: L'identifiant du dépense qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            example: 2
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du dépense ont été supprimés de la table 'NameEntreprise_depense'
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Dépense avec l'identifiant {depenseId} supprimé avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /entreprise:
+    post:
+      tags:
+        - entreprise
+      summary: Enregistrer une entreprise dans la base de donnée pour dupliquer l'info c'est a dire avoir les données de l'entrepise dans l'api catalogue.
+      description: Ajoute une nouvelles entreprise à la table 'Entreprise'
+      operationId: addEntreprise
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit l'entreprise
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entreprise"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+  /entreprise/{id}:
+    get:
+      tags:
+        - entreprise
+      summary: Afficher les informations. NB(seulement si l'API Entreprise est indisponible)
+      description: Afficher un objet JSON qui décrit l'entreprise spécifié par son identifiant
+      operationId: getEntrepriseById
+      parameters:
+        - name: id
+          in: path
+          description: L'identifiant de l'entreprise doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Indique le retour réussi d'un objet JSON qui décrit l'entreprise spécifié par son id 'id'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entreprise"
+        "404":
+          description: Aucune entreprise avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: Aucune Entreprise avec l'identifiant spécifié n'a été trouvé dans la base de données.
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    NameEntreprise_catalogue:
+      required:
+        - type
+        - categorie
+      type: object
+      properties:
+        id:
+          type: integer
+          description: id du catalogue
+        entreprise:
+          $ref: "#/components/schemas/Entreprise"
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/NameEntreprise_ingredient"
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/NameEntreprise_product"
+        biens:
+          type: array
+          items:
+            $ref: "#/components/schemas/NameEntreprise_bien"
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/NameEntreprise_service"
+        depenses:
+          type: array
+          items:
+            $ref: "#/components/schemas/NameEntreprise_depense"
+        dateCreation:
+          type: string
+          description: la date de création du catalogue dans la base de donnée
+          format: date
+        userCreate:
+          type: integer
+          description: l'utilisation qui a créer le catalogue
+          format: int64
+        isActivated:
+          type: boolean
+          description: catalogue activer ou desactiver ( true / false)
+        archiver:
+          type: boolean
+          description: indique l'etat du catalogue
+    NameEntreprise_ingredient:
+      required:
+        - reference
+        - nom
+        - categorie
+        - prixUnitaire
+        - uniteStock
+        - nbreArticleUniteStock
+        - prixUniteStock
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant de l'ingrédient
+        nom:
+          type: string
+          description: le nom de l'ingrédient
+        reference:
+          type: integer
+          description: la réference d'un ingrédient donné
+        description:
+          type: string
+          description: la déscription complète de l'ingrédient
+        categorie:
+          $ref: "#/components/schemas/NameEntreprise_ingredient_category"
+        codeBarre:
+          type: integer
+          description: le code bare de l'ingrédient
+        prixUnitaire:
+          type: integer
+          description: le prix unitaire d'un ingrédient donné
+          format: int64
+        uniteStock:
+          type: integer
+          description: le nombre unité de stock à notre disposition
+          format: int64
+        nbreArticleUniteStock:
+          type: integer
+          description: le nombre d'article dans l'unité de stock
+          format: int64
+        prixUniteStock:
+          type: integer
+          description: le prix de l'unité de stock de l'ingrédient
+          format: int64
+        images:
+          type: string
+          description: l'image de l'ingrédient
+        dateCreation:
+          type: string
+          description: la date de création de l'ingrédient
+          format: date
+        userCreate:
+          type: integer
+          description: l'utilisateur qui a créé l'ingrédient
+          format: int64
+        isActivated:
+          type: boolean
+          description: l'ingrédient est activé ou désactivé ( true/ false)
+        archiver:
+          type: boolean
+          description: indique l'etat de l'ingrédient dans le catalogue
+    NameEntreprise_ingredient_category:
+      type: object
+      required:
+        - nom
+      properties:
+        id:
+          type: integer
+          description: l'identifiant de la catégorie
+          format: int64
+        nom:
+          type: string
+          description: le nom de la catégorie
+        images:
+          type: string
+          description: l'image de la catégorie
+        dateCreation:
+          type: string
+          description: la date de création de la catégorie
+          format: date
+        userCreate:
+          type: integer
+          description: l'identifiant de l'utilisateur qui a créer la catégorie
+          format: int64
+        isActivated:
+          type: boolean
+          description: la catégorie est activée ou désactivée ( true / false)
+        archiver:
+          type: boolean
+          description: indique l'etat de la catégorie dans le catalogue
+    NameEntreprise_product:
+      required:
+        - reference
+        - name
+        - libele
+        - categorie
+        - prixUnitaire
+        - uniteStock
+        - nbreArticleUniteStock
+        - prixUniteStock
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant du  produit
+        name:
+          type: string
+          description: le nom du produit
+        reference:
+          type: integer
+          description: le numero de réference d'un produit donné
+          format: int64
+        libel:
+          type: string
+          description: le nom du produit lors de l'enrégistrement dans la base de donnée
+        description:
+          type: string
+          description: la déscription complète du produit
+        categorie:
+          $ref: "#/components/schemas/NameEntreprise_product_category"
+        codeBarre:
+          type: integer
+          description: le code bare du produit
+        uniteStock:
+          type: integer
+          description: le nombre d'unité de stock à notre disposition
+          format: int64
+        nbreArticleUniteStock:
+          type: integer
+          description: le nombre d'article dans l'unité de stock
+          format: int64
+        prixUniteStock:
+          type: number
+          description: le prix d'unité de stock de chaque produit
+          format: int64
+        uniteDetail:
+          type: integer
+          description: le nombre d'unité de détail à notre disposition
+          format: int64
+        prixUniteDetail:
+          type: number
+          description: le prix unité de détail d'un produit donné
+          format: int64
+        prixDeRevient:
+          type: number
+          description: le prix de revient d'un produit donné
+          format: int64
+        images:
+          type: string
+          description: l'image d'un produit donné
+        dateCreation:
+          type: string
+          description: la date de créaion du produit
+          format: date
+        userCreate:
+          type: integer
+          description: l'identifiant de l'utilisateur qui a créer le produit
+          format: int64
+        isActivated:
+          type: boolean
+          description: le produit est activé ou désactivé ( true / false)
+        archiver:
+          type: boolean
+          description: indique l'etat du produit dans le catalogue
+    NameEntreprise_product_category:
+      type: object
+      required:
+        - nom
+      properties:
+        id:
+          type: integer
+          description: l'identifiant de la catégorie
+          format: int64
+        nom:
+          type: string
+          description: le nom de la catégorie
+        images:
+          type: string
+          description: l'image d'une catégorie donnée
+        dateCreation:
+          type: string
+          description: la date de créaion de la catégorie
+          format: date
+        userCreate:
+          type: integer
+          description: l'identifiant de l'utilisateur qui a créer la catégorie
+          format: int64
+        isActivated:
+          type: boolean
+          description: la catégorie est activée ou désactivée ( true / false)
+        archiver:
+          type: boolean
+          description: indique l'etat de la catégorie dans le catalogue
+    NameEntreprise_bien:
+      required:
+        - reference
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant du bien
+        reference:
+          type: string
+          description: le nom du bien
+        description:
+          type: string
+          description: la description complète du bien
+        codeBarre:
+          type: integer
+          description: le code bare du bien
+        prixDeRevient:
+          type: integer
+          description: le prix de revient d'un bien
+        prixUnitaire:
+          type: number
+          description: le prix unitaire d'un bien donné
+          format: int64
+        images:
+          type: string
+          description: l'image du bien
+        dateCreation:
+          type: string
+          description: la date de création du bien
+          format: date
+        userCreate:
+          type: integer
+          description: l'utilisateur qui a créer le bien
+          format: int64
+        isActivated:
+          type: boolean
+          description: le bien est activé ou désactivé ( true / false )
+        archiver:
+          type: boolean
+          description: indique l'etat du bien dans le catalogue
+    NameEntreprise_service:
+      required:
+        - reference
+        - prixUnitaire
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant du service
+        reference:
+          type: string
+          description: le nom du service
+        description:
+          type: string
+          description: la description complète du service
+        codeBarre:
+          type: integer
+          description: le code bare du service
+        prixDeRevient:
+          type: number
+          description: le prix de revient d'un service
+          format: int64
+        prixUnitaire:
+          type: number
+          description: le prix unitaire d'un service donné
+          format: int64
+        dateCreation:
+          type: string
+          description: la date de création du service
+          format: date
+        userCreate:
+          type: integer
+          description: l'utilisateur qui a créer le service
+          format: int64
+        isActivated:
+          type: boolean
+          description: le service est activé ou désactivé ( true / false )
+        archiver:
+          type: boolean
+          description: indique l'etat du service dans le catalogue
+    NameEntreprise_depense:
+      required:
+        - reference
+        - prixUnitaire
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant de la dépense
+        reference:
+          type: string
+          description: le nom de la dépense
+        description:
+          type: string
+          description: la description complète de la dépense
+        codeBarre:
+          type: integer
+          description: le code bare de la dépense
+        montant:
+          type: number
+          description: le montant de la dépense
+          format: int64
+        dateCreation:
+          type: string
+          description: la date de la création de la dépense
+          format: date
+        userCreate:
+          type: integer
+          description: l'utilisateur qui a créer la dépense
+          format: int64
+        isActived:
+          type: boolean
+          description: la dépense est activé ou désactivé ( true / false )
+        archiver:
+          type: boolean
+          description: indique l'etat de la dépense dans le catalogue
+    Entreprise:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: l'identifiant de l'entreprise
+        nom:
+          type: string
+          description: le nom de Entreprise
+        adresse:
+          type: string
+          description: l'adresse de l'entreprise
+        pays:
+          type: string
+          description: le pays de l'entreprise
+        categorie:
+          type: string
+          description: la catégorie de l'entreprise
+        type:
+          type: string
+          description: le type de l'entreprise
+        catalogue:
+          $ref: "#/components/schemas/NameEntreprise_catalogue"
+          #type: integer
+          #description: l'identifiant du catalogue
+
+
+
+
