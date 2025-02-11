@@ -1,0 +1,1685 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Approvisonnement API
+  description: cette APi permet de gerer (  ajouter, modifier, supprimer, lister) les voyages, les bons de commande , les bons de livraison, les frais, les versement et les approvisionnement.
+servers:
+  - description: SwaggerHub API Auto Mocking
+    url: hhttp://localhost:8080/org/jcaisse/v1/Stock-spi
+
+security:
+  - BasicAuth: []
+
+paths:
+  /voyages:
+    get:
+      tags:
+        - voyage
+      summary: Afficher tous les voyages
+      description: Afficher un tableau d'objets JSON qui décrit les voyages
+      operationId: getAllVoyages
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les voyages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Voyage"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /voyage:
+    post:
+      tags:
+        - voyage
+      summary: Ajouter un nouveau voyage
+      description: Ajoutez un voyage à la table 'Voyage' de la base de données
+      operationId: createVoyage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Voyage"
+        description: Création réussie de l'objet voyage dans la base de données
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant que le voyage a été créé avec succès.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - voyage
+      summary: Mettre à jour les détails d'un voyage spécifique
+      description: Met à jour les détails d'un voyage spécifique dont l'identifiant est spécifié
+      operationId: updateVoyage
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Voyage"
+        description: Mise à jour réussie de l'objet voyage
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du voyage ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    patch:
+      tags:
+        - voyage
+      summary: Mettre à jour les détails partiels d'un voyage spécifique
+      description: Met à jour les détails d'un voyage spécifique dont l'identifiant est spécifié
+      operationId: updateVoyagePartial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Voyage"
+        description: Mise à jour réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bien ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /voyage/{idVoyage}/idVoyage:
+    get:
+      tags:
+        - voyage
+      summary: Afficher les informations relatives à un voyage par son identifiant
+      description: Afficher un objet JSON qui décrit le voyage spécifié son identifiant 'idVoyage'
+      operationId: getVoyageById
+      parameters:
+        - name: idVoyage
+          in: path
+          description: Identifiant du voyage à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit le voyage spécifié par son son id 'idVoyage'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Voyage"
+        "404":
+          description: Aucun voyage avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun voyage avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - voyage
+      summary: Supprimer un bien spécifique par son identifiant
+      description: Supprimez les détails d'un voyage relatifs dont l'identifiant est 'idVoyage' de la table 'voyages'
+      operationId: deleteVoyageById
+      parameters:
+        - name: idVoyage
+          in: path
+          description: L'identifiant du voyage qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du voyage ont été supprimé de la table 'Voyage'
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /fraisAll:
+    get:
+      tags:
+        - frais
+      summary: Renvoyer les frais de voyage
+      description: Renvoie tous les frais de voyage
+      operationId: getAllFrais
+      responses:
+        "200":
+          description: Tableau JSON de frais
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Frais"
+        "400":
+          description: Requête invalide
+  /frais:
+    post:
+      tags:
+        - frais
+      summary: Enregistrer un nouveau frais
+      description: Ajoute les détails d'un nouveau frais dans la table "frais"
+      operationId: createFrais
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Frais"
+        required: true
+      responses:
+        "200":
+          description: Renvoie une confirmation de l'enregistrement
+    put:
+      tags:
+        - frais
+      summary: Mettre à jour les détails d'un frais spécifique
+      description: Met à jour les détails d'un frais
+      operationId: updateFrais
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Frais'
+        description: Mise à jour réussie de l'objet frais spécifique
+        required: true
+      responses:
+        "200":
+          description: l'objet frais modifier avec success
+        "400":
+          description: une erreur est survenue
+  /frais/{nomFrais}/nomFrais:
+    get:
+      tags:
+        - frais
+      summary: Renvoyer les frais relatifs d'un bien par son identifiant "nomFrais"
+      description: Renvoie le frais relatif  à  "nomFrais"
+      operationId: getFraisByName
+      parameters:
+        - name: nomFrais
+          in: path
+          description: nom "nomFrais"
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Un objet de frais
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Frais'
+        "400":
+          description: le nom spécifié 'nomFrais' n'existe pas dans la base de donnée
+    delete:
+      tags:
+        - frais
+      summary: Supprimer un frais spécifique d'un bien par son nom dans base de données
+      description: Supprime les détails d'un frais relatif à 'nomFrais' de la table 'frais'
+      operationId: deleteFraisByName
+      parameters:
+        - name: nomFrais
+          in: path
+          description: Le frais qui doit être supprimé
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Confirmation sous forme de chaîne que les données relatives a frias portant le nom "nomFrais" ont été supprimées de la table "frais".
+  /frais/{idFrais}/idFrais:
+    get:
+      tags:
+        - frais
+      summary: Renvoyer le frais dont l'identifiant spécifique est 'idFrais'
+      description: Renvoie le frais  relatifs dont l'id est donné
+      operationId: getFraisById
+      parameters:
+        - name: idFrais
+          in: path
+          description: identifiant du frais
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Un objet frais
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Frais'
+        "400":
+          description: l'ID spécifié introuvable dans la base de données
+    delete:
+      tags:
+        - frais
+      summary: Supprimer un frais spécifique de la base de données par son identifiant
+      description: Supprime les détails du frais relatifs dont l'identifiant est 'idFrais' de la table 'frais'
+      operationId: deleteFraisById
+      parameters:
+        - name: idFrais
+          in: path
+          description: Le frais qui doit être supprimé
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: Confirmation sous forme de chaîne que les données relatives a frais portant "idFrais" ont été supprimées de la table "frais".
+        "400":
+          description: Invalid frais supplied
+        "404":
+          description: Access n'est pas trouver
+  /bonDelivraisons:
+    get:
+      tags:
+        - bon_de_livraison
+      summary: Renvoie une liste de Bon de livraison
+      description: Renvoie une liste de Bon de livraison
+      operationId: getAllBonDeLivraisons
+      responses:
+        "200":
+          description: Une liste de Bon de livraison a été renvoyée avec succès
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BonDeLivraison"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /bonDelivraison:
+    post:
+      tags:
+        - bon_de_livraison
+      summary: Ajouter une nouvelle catégorie
+      operationId: createBonDeLivraison
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BonDeLivraison"
+        description: l'Objet Bon de livraison créé
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la création du Bon de livraison
+        "409":
+          description: Bon de livraison est déjà utilisé et ne respecte donc pas la contrainte d'unicité.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+    put:
+      tags:
+        - bon_de_livraison
+      summary: Mettre à jour un Bon de livraison existant
+      operationId: updateBonDeLivraison
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BonDeLivraison"
+        description: Objet Bon de livraison mis à jour
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la modification du Bon de livraison
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+    patch:
+      tags:
+        - bon_de_livraison
+      summary: Mettre à jour certains données d'un Bon de livraison
+      operationId: updateBonDeLivraisonPartial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BonDeLivraison"
+        description: Objet Bon de livraison mis à jour
+        required: true
+      responses:
+        '200':
+          description: Réponse en chaîne qui confirme le succès de la modification du Bon de livraison
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+  /bonDelivraison/{idBonDelivraison}/idBonDelivraison:
+    get:
+      tags:
+        - bon_de_livraison
+      summary: Afficher un Bon de livraison par son identifiant
+      description: Afficher l'objet Bon de livraison dont l'identifiant est spécifié
+      operationId: getBonDeLivraisonById
+      parameters:
+        - name: idBonDelivraison
+          in: path
+          description: L'identifiant du Bon de livraison doit être spécifié
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 3
+      responses:
+        "200":
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BonDeLivraison"
+        "404":
+          description: Le Bon de livraison avec l'ID spécifié n'a pas été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+    delete:
+      tags:
+        - bon_de_livraison
+      summary: Supprime un Bon de livraison par son identifiant
+      description: Supprimez le Bon de livraison dont l'identifiant est spécifié
+      operationId: deleteBonDeLivraisonById
+      parameters:
+        - name: idBonDelivraison
+          in: path
+          description: identifiant du Bon de livraison à supprimer
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        '200':
+          description: Confirmation sous forme de chaîne que les données relatives du Bon de livraison dont l'identifiant est "idBonDelivraison" ont été supprimées de la table "bonDelivraison".
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+  /bonDeCommandes:
+    get:
+      tags:
+        - bon_de_commande
+      summary: Afficher tous les bons de commande
+      description: Afficher un tableau d'objets JSON qui décrit les bons de commande
+      operationId: getAllBonDeCommandes
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les bons de commande
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BonDeCommande"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /bonDeCommande:
+    post:
+      tags:
+        - bon_de_commande
+      summary: Ajouter un nouveau bon de commande
+      description: Ajoutez un bon de commande à la table 'BonDeCommande' de la base de données
+      operationId: createBonDeCommande
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BonDeCommande"
+        description: Création réussie de l'objet bons de commande
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du bon de commande
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - bon_de_commande
+      summary: Mettre à jour les détails d'un bon de commande
+      description: Met à jour les détails d'un bon de commande spécifique dont l'identifiant est spécifié
+      operationId: updateBonDeCommande
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BonDeCommande"
+        description: Mise à jour réussie de l'objet bon de commande
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bon de commande ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    patch:
+      tags:
+        - bon_de_commande
+      summary: Mettre à jour les détails partiels d'un bon de commande spécifique
+      description: Met à jour les détails d'un bon de commande spécifique dont l'identifiant est spécifié
+      operationId: updateBonDeCommandePartial
+      requestBody:
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: "#/components/schemas/BonDeCommande"
+        description: Mise à jour réussie de l'objet bon de commande
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bon de commande ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /bonDeCommande/{idBonDeCommande}/idBonDeCommande:
+    get:
+      tags:
+        - bon_de_commande
+      summary: Afficher les informations relatives à un bon de commande par son identifiant
+      description: Afficher un objet JSON qui décrit le bon de commande spécifié son identifiant 'idBonDeCommande'
+      operationId: getBonDeCommandeById
+      parameters:
+        - name: idBonDeCommande
+          in: path
+          description: Identifiant du bon de commande à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit le bon de commande spécifié par son son id 'idBonDeCommande'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BonDeCommande"
+        "404":
+          description: Aucun bon de commande avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - bon_de_commande
+      summary: Supprimer un bon de commande par son identifiant
+      description: Supprimez les détails d'un bon de commande relatifs dont l'identifiant est 'idBonDeCommande' de la table 'BonDeCommandes'
+      operationId: deleteBonDeCommandeById
+      parameters:
+        - name: idBonDeCommande
+          in: path
+          description: L'identifiant du bon de commande qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bon de commande ont été supprimé de la table 'BonDeCommande'
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /approvisionnements:
+    get:
+      tags:
+        - approvisionnement
+      summary: Afficher tous les approvisionnement
+      description: Afficher un tableau d'objets JSON qui décrit les approvisionnements
+      operationId: getAllApprovisionnements
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les approvisionnements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Approvisionnement"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /approvisionnement:
+    post:
+      tags:
+        - approvisionnement
+      summary: Ajouter un nouveau approvisionnement
+      description: Ajoutez un approvisionnement à la table 'Approvisionnement' de la base de données
+      operationId: createApprovisionnement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Approvisionnement"
+        description: Création réussie de l'objet approvisionnement
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création d'un approvisionnement
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - approvisionnement
+      summary: Mettre à jour les détails d'un approvisionnement spécifique
+      description: Met à jour les détails d'un approvisionnement spécifique dont l'identifiant est spécifié
+      operationId: updateApprovisionnement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Approvisionnement"
+        description: Mise à jour réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails d'un approvisionnement ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    patch:
+      tags:
+        - approvisionnement
+      summary: Mettre à jour les détails partiels d'un approvisionnement spécifique
+      description: Met à jour les détails d'un approvisionnement spécifique dont l'identifiant est spécifié
+      operationId: updateApprovisionnementPartial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Approvisionnement"
+        description: Mise à jour réussie de l'objet approvisionnement
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du bien ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /approvisionnement/{idApprovisionnement}/idApprovisionnement:
+    get:
+      tags:
+        - approvisionnement
+      summary: Afficher les informations relatives à un approvisionnement par son identifiant
+      description: Afficher un objet JSON qui décrit l'approvisionnement spécifié son identifiant 'idApprovisionnement'
+      operationId: getApprovisionnementById
+      parameters:
+        - name: idApprovisionnement
+          in: path
+          description: Identifiant de l'approvisionnement à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit l'approvisionnement spécifié par son son id 'idApprovisionnement'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Approvisionnement"
+        "404":
+          description: Aucun approvisionnement avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun bien avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - approvisionnement
+      summary: Supprimer un approvisionnement par son identifiant
+      description: Supprimez les détails d'un approvisionnement relatifs dont l'identifiant est 'idApprovisionnement' de la table 'approvisionnements'
+      operationId: deleteApprovisionnementById
+      parameters:
+        - name: idApprovisionnement
+          in: path
+          description: L'identifiant de l'approvisionnement qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails de l'approvisionnement ont été supprimé de la table 'Approvisionnement'
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /versements:
+    get:
+      tags:
+        - versement
+      summary: Afficher tous les versements
+      description: Afficher un tableau d'objets JSON qui décrit les versements
+      operationId: getAllVersements
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les versements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Versement"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /versement:
+    post:
+      tags:
+        - versement
+      summary: Ajouter un nouveau versement
+      description: Ajoutez un versement à la table 'Versement' de la base de données
+      operationId: createVersement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Versement"
+        description: Création réussie de l'objet versement
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du versement
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - versement
+      summary: Mettre à jour les détails d'un versement spécifique
+      description: Met à jour les détails d'un versement spécifique dont l'identifiant est spécifié
+      operationId: updateVersement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Versement"
+        description: Mise à jour réussie de l'objet versement
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du versement ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    patch:
+      tags:
+        - versement
+      summary: Mettre à jour les détails partiels d'un versement spécifique
+      description: Met à jour les détails d'un versement spécifique dont l'identifiant est spécifié
+      operationId: updateVersementPartial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Versement"
+        description: Mise à jour réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du versement ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /versement/{idVersement}/idVersement:
+    get:
+      tags:
+        - versement
+      summary: Afficher les informations relatives à un versement par son identifiant
+      description: Afficher un objet JSON qui décrit le versement spécifié son identifiant 'idVersement'
+      operationId: getVersementById
+      parameters:
+        - name: idVersement
+          in: path
+          description: Identifiant du versement à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit le versement spécifié par son son id 'idVersement'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Versement"
+        "404":
+          description: Aucun versement avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun versement avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - versement
+      summary: Supprimer un versement par son identifiant
+      description: Supprimez les détails d'un versement relatifs dont l'identifiant est 'idVersement' de la table 'versements'
+      operationId: deleteVersementById
+      parameters:
+        - name: idVersement
+          in: path
+          description: L'identifiant du bien qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du versement ont été supprimé de la table 'Versement'
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /etatBcs:
+    get:
+      tags:
+        - etatBc
+      summary: Afficher tous les etatBcs
+      description: Afficher un tableau d'objets JSON qui décrit les etatBcs d'une
+      operationId: getAllEtatBcs
+      responses:
+        "200":
+          description: indique le retour réussi d'un tableau d'objets JSON qui décrit les etatBcs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EtatBC"
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /etatBc:
+    post:
+      tags:
+        - etatBc
+      summary: Ajouter un nouveau état de bon de commande.
+      description: Ajoutez un bien à la table 'EtatBC' de la base de données
+      operationId: createEtatBc
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EtatBC"
+        description: Création réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Réponse sous forme de chaîne confirmant le succès de la création du etatBc
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+                example: La valeur inattendue de {err.message}.
+    put:
+      tags:
+        - etatBc
+      summary: Mettre à jour les détails d'un etatBc spécifique
+      description: Met à jour les détails d'un etatBc spécifique dont l'identifiant est spécifié
+      operationId: updateEtatBc
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EtatBC"
+        description: Mise à jour réussie de l'objet etatBc
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du etatBc ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    patch:
+      tags:
+        - etatBc
+      summary: Mettre à jour les détails partiels d'un etatBc spécifique
+      description: Met à jour les détails d'un etatBc spécifique dont l'identifiant est spécifié
+      operationId: updateEtatBcPartial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EtatBC"
+        description: Mise à jour réussie de l'objet bien
+        required: true
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du etatBc ont été mis à jour avec succès
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+  /etatBc/{idEtatBc}/idEtatBc:
+    get:
+      tags:
+        - etatBc
+      summary: Afficher les informations relatives à un etatBc par son identifiant
+      description: Afficher un objet JSON qui décrit le etatBc spécifié par son identifiant 'idEtatBl'
+      operationId: getEtatBcById
+      parameters:
+        - name: idEtatBc
+          in: path
+          description: Identifiant du etatBc à retourner
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 2
+      responses:
+        "200":
+          description: Indiquer le retour réussi d'un objet JSON qui décrit le etatBc spécifié par son son id 'idEtatBl'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EtatBC"
+        "404":
+          description: Aucun etatBc avec l'identifiant spécifié n'a été trouvé dans la base de données.
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: Aucun bien avec l'identifiant spécifié n'a été trouvé dans la base de données.
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+    delete:
+      tags:
+        - etatBc
+      summary: Supprimer un etatBc par son identifiant
+      description: Supprimez les détails d'un etatBc relatifs dont l'identifiant est 'statusId' de la table 'etatBcs'
+      operationId: deleteEtatBcById
+      parameters:
+        - name: idEtatBc
+          in: path
+          description: L'identifiant du etatBc qui doit être supprimé
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        "200":
+          description: Confirmation de chaîne que les détails du etatBc ont été supprimé de la table 'EtatBC'
+        "500":
+          description: Renvoie une description de l'erreur {err} qui a été rencontrée de manière inattendue
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+              example: La valeur inattendue de {err.message}.
+components:
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
+  schemas:
+    Voyage:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du voyage
+          example: 75
+        dateVoyage:
+          type: integer
+          format: date-time
+          description: date du voyage
+          example: 31/07/2024
+        description:
+          type: string
+          description: la descripton du voyage
+          example: voyage d'approvisionnement
+        devise:
+          type: string
+          description: désigner la monnaie utilisée
+          example: euro
+        valeurDevise:
+          type: integer
+          format: int64
+          description: la valeur d'une monnaie utilisée
+          example: 1E === 655
+        frais:
+          type: array
+          items:
+            $ref: '#/components/schemas/Frais'
+          description: les frais du voyage
+        approvisionnements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Approvisionnement'
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du voyage
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à créer le voyage
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du voyage
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le voyage
+          example: 31
+    Frais:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du frais
+          example: 31
+        montant:
+          type: integer
+          format: int64
+          description: montant du frais
+          example: 314024
+        description:
+          type: string
+          description: la descripton du frais
+          example: achat de nouriture
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du frais
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à crée le frais
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du frais
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le frais
+          example: 31
+    Approvisionnement:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant de l'approvisionnement
+          example: 31
+        dateAppro:
+          type: string
+          format: date-time
+          description: date et heure de la creation de l'approvisionnement
+          example: 31/07/2024
+        description:
+          type: string
+          description: la description de l'approvisionnement
+          example: description de l'approvisionnement
+        voyages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Voyage'
+        bonDeCommandes:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonDeCommande'
+        bonDelivraisons:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonDeLivraison'
+        depenses:
+          type: array
+          items:
+            $ref: '#/components/schemas/Depense'
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du stock
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a cree le stock
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du stock
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le stock
+          example: 31
+    BonDeCommande:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du bon de commande
+          example: 31
+        dateheure:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du bon de commande
+          example: 31/07/2024
+        stocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Stock'
+        totalBC:
+          type: integer
+          format: int64
+          description: la somme total de l'ensemble des produits sur le bon de commande
+        fournisseur:
+          $ref: '#/components/schemas/Fournisseur'
+        etatBC:
+          $ref: '#/components/schemas/EtatBC'
+        pieceJointe:
+          type: string
+          description: piece jointe du bon de commande
+          example: facture du bon de commande
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du bon de commande
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a cree le bon de commande
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du bon de commande
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le bon de commande
+          example: 31
+    BonDeLivraison:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du Bon de livraison
+          example: 31
+        dateheure:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du Bon de livraison
+          example: 31/07/2024
+        totalBL:
+          type: integer
+          format: int64
+          description: la somme total de l'ensemble des produits sur le Bon de livraison
+          example: 3109393
+        totalBLCalculer:
+          type: integer
+          format: int64
+          description: la somme total de l'ensemble des produits calculer sur le Bon de livraison
+          example: 3109393
+        fournisseur:
+          $ref: '#/components/schemas/Fournisseur'
+        depenses:
+          type: array
+          items:
+            $ref: '#/components/schemas/Depense'
+        pieceJointe:
+          type: string
+          description: piece jointe du bon de Livraison
+          example: la facture
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du Bon de livraison
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a cree le Bon de livraison
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du Bon de livraison
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le Bon de livraison
+          example: 31
+    EtatBC:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: identifiant du bon de livraison en cours
+          example: 31
+        enCours:
+          type: boolean
+          description: bon de livraison en cours
+          example: en cours
+        dateEncours:
+          type: string
+          format: date-time
+          description: date en cours de la creation du bon de livraison
+          example: 31/07/2024
+        confirmer:
+          type: boolean
+          description: bon de livraison confirmé
+          example: confirmé
+        dateConfirmation:
+          type: string
+          format: date-time
+          description: date de la confirmation bon de livraison
+          example: 31/07/2024
+        enExpedition:
+          type: boolean
+          description: stock en route de livraison
+          example: en expédition
+        dateExpedition:
+          type: string
+          format: date-time
+          description: date et heure de livraison
+          example: 31/07/2024
+        livree:
+          type: boolean
+          description: bon de livraison reçu
+          example: livrée
+        dateLivraison:
+          type: string
+          format: date-time
+          description: date et heure de la livraison du stock
+          example: 31/07/2024
+        annuler:
+          type: boolean
+          description: bon de livraison annulé
+          example: annuler
+        dateAnnulation:
+          type: string
+          format: date-time
+          description: date et heure d'annulation bon de livraison
+          example: 31/07/2024
+        retourner:
+          type: boolean
+          description: bon de livraison retourné
+          example: retourner
+        dateDeRetour:
+          type: string
+          format: date-time
+          description: date et heure de retour du bon de livraison
+          example: 31/07/2024
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du Bon de livraison
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à modification le Bon de livraison
+          example: 31
+    Depense:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du depense
+          example: 31
+        montant:
+          type: integer
+          format: date-time
+          description: montant du depense
+          example: 3000000
+        description:
+          type: string
+          description: la descripton de la dépense
+          example: description de la dépense
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du depense
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a cree le depense
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du depense
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification le depense
+          example: 31
+    Versement:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du versement
+          example: 31
+        montant:
+          type: integer
+          format: int64
+          description: le montant du versement
+          example: 3000000
+        description:
+          type: string
+          description: la descripton du versement
+          example: description du versement
+        fournisseur:
+          $ref: '#/components/schemas/Fournisseur'
+        dateVersement:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du versement
+          example: 31/07/2024
+        pieceJointe:
+          type: string
+          description: piece jointe du bon de Livraison
+          example: facture du versement
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du versement
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a cree le versement
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du versement
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification le versement
+          example: 31
+    Fournisseur:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du fournisseur
+          example: 31
+        nom:
+          type: string
+          description: nom du fournisseur
+          example: sene
+        prenom:
+          type: string
+          description: prénom fournisseur
+          example: diambar
+        adresse:
+          type: string
+          description: l'adresse du fournisseur
+          example: boucotte
+        telephone:
+          type: integer
+          format: int64
+          description: numéro de téléphone du fournisseur
+          example: 779221682
+        banque:
+          type: string
+          description: banque du fournisseur
+          example: bicic
+        numeroCompte:
+          type: integer
+          format: int64
+          description: numero de compte banque du fournisseur
+          example: 31XXX/XXX07XXXX/XXX2024
+        bonDeCommandes:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonDeCommande'
+        bonDelivraisons:
+          type: array
+          items:
+            $ref: '#/components/schemas/BonDeLivraison'
+          description: bon de livraison
+        versements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Versement'
+          description: versement du fourinsseur
+        archiver:
+          type: boolean
+          description: archiver true/false
+          example: true
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du fournisseur
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à créer le fournisseur
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du fournisseur
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification le fournisseur
+          example: 31
+    Stock:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identifiant du stock crée
+          example: 31
+        codeBarre:
+          type: integer
+          description: code barre du stock
+          format: int32
+          example: 31072024
+        produit:
+          $ref: '#/components/schemas/Produit'
+        ingredient:
+          $ref: '#/components/schemas/Ingredient'
+        quantite:
+          type: integer
+          description: la quantite du stock
+          format: int64
+          example: 31
+        prixAchat:
+          type: integer
+          format: int64
+          description: le prix d'achat
+          example: 3072024
+        uniteStock:
+          type: string
+          description: unite de stock
+          example: article
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du stock
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à créer le stock
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du stock
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification le stock
+          example: 31
+    Produit:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: id produit
+          example: 31
+        reference:
+          type: integer
+          description: numero de reference d'un produit donne
+          format: int64
+          example: eau cassamance
+        codeBarre:
+          type: integer
+          description: code barre du produit
+          example: 31072024
+        prixAchat:
+          type: integer
+          format: int64
+          description: le prix d'achat du produit
+          example: 2000
+        uniteStock:
+          type: integer
+          description: le nombre unite a notre disposition
+          format: int64
+          example: 31
+        nbreArticleUniteStock:
+          type: integer
+          description: le nombre d'article dans l'unite de stock
+          format: int64
+          example: 6
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation du stock
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à créer le produit
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification du produit
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification le produit
+          example: 31/07/2024
+    Ingredient:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: id de l'ingredient
+          example: 31
+        reference:
+          type: integer
+          description: numero de reference d'un ingredient donné
+          format: int64
+          example: poivre
+        codeBarre:
+          type: integer
+          description: code barre de l'ingredient
+          format: int64
+          example: 31072024
+        prixAchat:
+          type: integer
+          description: le prix d'achat de l'ingredient
+          format: int64
+          example: 1000
+        uniteStock:
+          type: integer
+          description: le nombre unite a notre disposition
+          format: int64
+          example: 24
+        nbreArticleUniteStock:
+          type: integer
+          description: le nombre d'article dans l'unite de stock
+          format: int64
+          example: 12
+        createAt:
+          type: integer
+          format: date-time
+          description: date et heure de la creation de l'ingredient
+          example: 31/07/2024
+        createBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui à créer l'ingredient
+          example: 31
+        updateAt:
+          type: integer
+          format: date-time
+          description: date et heure de la modification de l'ingredient
+          example: 31/07/2024
+        updateBy:
+          type: integer
+          format: int64
+          description: identifiant de l'utilisateur qui a modification l'ingredient
+          example: 31
